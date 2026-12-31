@@ -1,5 +1,12 @@
 Changelog for RecursiveGrab
 
+RecursiveGrab 0.2.1-beta
+---------------------------------
+
+- No deprecation notices on PHP 8.2 and newer
+- BUG FIX: pages whose parents form a loop get the fallback or a blank, instead of running until PHP is out of memory
+- Tested on MODX 2.8.10 and MODX 3, with PHP 7.4 to 8.5
+
 RecursiveGrab 0.2.0-beta
 ---------------------------------
 

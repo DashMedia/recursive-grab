@@ -3,6 +3,8 @@
 class RecursiveGrab{
 	private $resource;
 	private $modx;
+	private $scriptProperties;
+	private $fallback;
     public function __construct($modx, $scriptProperties)
     {
     	$this->modx = $modx;
@@ -17,7 +19,7 @@ class RecursiveGrab{
     	$this->fallback = $modx->getObject('modResource',$fallbackDoc);
     }
 
-    private function recursiveGrab($tvName, $resource){
+    private function recursiveGrab($tvName, $resource, $tried = array()){
     	//check if we have a non null resource
     	if(!is_null($resource)){
     		$value = $resource->getTVValue($tvName);
@@ -26,11 +28,12 @@ class RecursiveGrab{
     			return $value;
     		} else {
     			//no value, try parent
-                if($resource->parent == 0){
-                    return ''; //no parent
+                $tried[] = $resource->id;
+                if($resource->parent == 0 || in_array($resource->parent, $tried)){
+                    return ''; //no parent, or a loop of parents
                 }
     			$parent = $this->modx->getObject('modResource', $resource->parent);
-    			return $this->recursiveGrab($tvName, $parent);
+    			return $this->recursiveGrab($tvName, $parent, $tried);
     		}
     	}
     	//don't have a valid resource, return blank
