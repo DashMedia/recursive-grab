@@ -1,7 +1,7 @@
 <?php
 /**
  * @name recursiveGrab
- * @description Get TV values recursivly weith an optional fallback document/tv combination
+ * @description Get TV values recursively with an optional fallback document/tv combination
  *
  * USAGE
  *
@@ -18,13 +18,11 @@
  *
  * @package recursiveGrab
  */
-// Your core_path will change depending on whether your code is running on your development environment
-// or on a production environment (deployed via a Transport Package).  Make sure you follow the pattern
-// outlined here. See https://github.com/craftsmancoding/repoman/wiki/Conventions for more info
+// Set recursivegrab.core_path to run the code from somewhere else, for example while developing
 $core_path = $modx->getOption('recursivegrab.core_path', null, MODX_CORE_PATH.'components/recursivegrab/');
-include_once $core_path .'/vendor/autoload.php';
-
-require_once $core_path.'/lib/RecursiveGrab.php';
+if(!class_exists('RecursiveGrab', false)){
+	require_once $core_path.'/lib/RecursiveGrab.php';
+}
 
 $tvName = $modx->getOption('tv',$scriptProperties,null);
 

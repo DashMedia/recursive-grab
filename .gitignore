@@ -3,3 +3,6 @@
 composer.phar
 phpunit.phar
 vendor/
+_packages/
+needs/
+__pycache__/

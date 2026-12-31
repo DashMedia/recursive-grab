@@ -1,0 +1,10 @@
+{
+    "published": {
+        "signature": "recursivegrab-0.2.0-beta",
+        "id": "99066865-6eb9-408f-85ae-b96b82fb5cae",
+        "sha256": "186450232297b5ce73d2aaddba8a372129d64fa967ce766f7a601cba780ccda6",
+        "name": "recursiveGrab"
+    },
+    "needs": [],
+    "defaults": {}
+}
